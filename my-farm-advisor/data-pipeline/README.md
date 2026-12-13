@@ -28,6 +28,15 @@ subfolder per output family (`field-maps/`, `soil-maps/`, `maturity/`,
 runtime artifacts stay outside the repo under `DATA_PIPELINE_DATA_ROOT`
 (see `ASSET_POLICY.md` at the repo root).
 
+## Grower web map
+
+A grower-level lightweight interactive HTML map (Leaflet + Esri World Imagery)
+that reads existing farm boundary outputs and embeds no rasters, downloaded
+imagery, or full data bundles: [grower-web-map/SKILL.md](grower-web-map/SKILL.md).
+Generate one map per grower with
+`src/scripts/reporting/generate_grower_webmap.py`; outputs land under
+`growers/<grower>/derived/webmaps/` in the runtime tree.
+
 
 ## Global parity in one paragraph
 
