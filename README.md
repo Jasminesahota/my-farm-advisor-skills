@@ -550,6 +550,8 @@ geneticist — gets both without us choosing their agent harness for them.
 | Weather | [`weather/INDEX.md`](my-farm-advisor/weather/INDEX.md) | NASA POWER weather and derived analysis |
 | Data pipeline | [`data-pipeline/README.md`](my-farm-advisor/data-pipeline/README.md) | Country-aware ingest, per-field rendering, runtime management |
 
+**Custom EDA subskill:** Field-Level EDA lives at [`my-farm-advisor/eda/field-level-eda/`](my-farm-advisor/eda/field-level-eda/). It generates static PNG figures, one map, and CSV comparison tables for field boundaries, CDL, and weather. Runtime outputs are saved under `${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/field-level-eda/2021_2025/`, and the HTML report is saved at [`reports/assignment-2-field-level-eda-dashboard.html`](reports/assignment-2-field-level-eda-dashboard.html).
+
 ### 🌱 My Farm Breeding Trial Management
 
 | Area | Examples of work |

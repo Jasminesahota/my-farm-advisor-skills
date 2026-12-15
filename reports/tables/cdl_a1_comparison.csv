@@ -1,0 +1,35 @@
+category,analysis,metric,scope,group_a,group_b,n_a,n_b,value,statistic,p_value,effect_size,notes
+cdl_cropland,grower_summary,mean_purity_pct,within_field_over_time,Illinois,,10,,98.46638571079512,median,,,mean=97.6; q1=97.88; q3=99.25; min=88.4; max=99.65
+cdl_cropland,grower_summary,mean_shannon_diversity,within_field_over_time,Illinois,,10,,0.08507164727881748,median,,,mean=0.1101; q1=0.04692; q3=0.1141; min=0.02037; max=0.4227
+cdl_cropland,grower_summary,dominant_crop_switches,within_field_over_time,Illinois,,10,,4.0,median,,,mean=3.7; q1=4; q3=4; min=2; max=4
+cdl_cropland,grower_summary,corn_dominant_years,within_field_over_time,Illinois,,10,,3.0,median,,,mean=2.6; q1=2; q3=3; min=2; max=3
+cdl_cropland,grower_summary,soybean_dominant_years,within_field_over_time,Illinois,,10,,2.0,median,,,mean=2.4; q1=2; q3=3; min=2; max=3
+cdl_cropland,grower_summary,mean_purity_pct,within_field_over_time,Iowa,,10,,98.1275713126627,median,,,mean=97.8; q1=97.8; q3=98.72; min=95.04; max=99.32
+cdl_cropland,grower_summary,mean_shannon_diversity,within_field_over_time,Iowa,,10,,0.10064021942083928,median,,,mean=0.1076; q1=0.06956; q3=0.1142; min=0.04276; max=0.2031
+cdl_cropland,grower_summary,dominant_crop_switches,within_field_over_time,Iowa,,10,,4.0,median,,,mean=3.8; q1=4; q3=4; min=2; max=4
+cdl_cropland,grower_summary,corn_dominant_years,within_field_over_time,Iowa,,10,,2.0,median,,,mean=2.5; q1=2; q3=3; min=2; max=4
+cdl_cropland,grower_summary,soybean_dominant_years,within_field_over_time,Iowa,,10,,3.0,median,,,mean=2.5; q1=2; q3=3; min=1; max=3
+cdl_cropland,grower_summary,mean_purity_pct,within_field_over_time,Nebraska,,10,,96.53911813830702,median,,,mean=96.1; q1=95.69; q3=98; min=88.66; max=98.94
+cdl_cropland,grower_summary,mean_shannon_diversity,within_field_over_time,Nebraska,,10,,0.12957170855269196,median,,,mean=0.1545; q1=0.09648; q3=0.17; min=0.05881; max=0.424
+cdl_cropland,grower_summary,dominant_crop_switches,within_field_over_time,Nebraska,,10,,4.0,median,,,mean=3.2; q1=3; q3=4; min=0; max=4
+cdl_cropland,grower_summary,corn_dominant_years,within_field_over_time,Nebraska,,10,,3.0,median,,,mean=2.9; q1=2; q3=3; min=2; max=5
+cdl_cropland,grower_summary,soybean_dominant_years,within_field_over_time,Nebraska,,10,,2.0,median,,,mean=2.1; q1=2; q3=3; min=0; max=3
+cdl_cropland,kruskal_wallis,mean_purity_pct,across_growers,all_growers,,30,,4.8954838709677375,H,0.08648866314995679,,omnibus test across growers; small field counts
+cdl_cropland,kruskal_wallis,mean_shannon_diversity,across_growers,all_growers,,30,,4.074838709677422,H,0.13036470219269505,,omnibus test across growers; small field counts
+cdl_cropland,kruskal_wallis,dominant_crop_switches,across_growers,all_growers,,30,,2.406658546488012,H,0.3001931214577445,,omnibus test across growers; small field counts
+cdl_cropland,kruskal_wallis,corn_dominant_years,across_growers,all_growers,,30,,1.0250612244897848,H,0.5989778785129464,,omnibus test across growers; small field counts
+cdl_cropland,kruskal_wallis,soybean_dominant_years,across_growers,all_growers,,30,,1.0250612244897848,H,0.5989778785129464,,omnibus test across growers; small field counts
+cdl_cropland,mann_whitney_u,mean_purity_pct,across_growers,Nebraska,Illinois,10,10.0,23.0,Mann-Whitney U,0.04515456962427901,-0.54,median_a=96.54; median_b=98.47; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,mann_whitney_u,mean_purity_pct,across_growers,Nebraska,Iowa,10,10.0,30.0,Mann-Whitney U,0.14046504815835495,-0.4,median_a=96.54; median_b=98.13; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,mann_whitney_u,mean_shannon_diversity,across_growers,Nebraska,Illinois,10,10.0,76.0,Mann-Whitney U,0.053902557169387175,0.52,median_a=0.1296; median_b=0.08507; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,mann_whitney_u,mean_shannon_diversity,across_growers,Nebraska,Iowa,10,10.0,66.0,Mann-Whitney U,0.24132159301718004,0.32,median_a=0.1296; median_b=0.1006; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,mann_whitney_u,dominant_crop_switches,across_growers,Nebraska,Illinois,10,10.0,39.5,Mann-Whitney U,0.34997074430366115,-0.21,median_a=4; median_b=4; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,mann_whitney_u,dominant_crop_switches,across_growers,Nebraska,Iowa,10,10.0,35.5,Mann-Whitney U,0.16371378225817323,-0.29,median_a=4; median_b=4; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,mann_whitney_u,corn_dominant_years,across_growers,Nebraska,Illinois,10,10.0,56.0,Mann-Whitney U,0.6446800022169437,0.12,median_a=3; median_b=3; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,mann_whitney_u,corn_dominant_years,across_growers,Nebraska,Iowa,10,10.0,61.5,Mann-Whitney U,0.3622829682157199,0.23,median_a=3; median_b=2; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,mann_whitney_u,soybean_dominant_years,across_growers,Nebraska,Illinois,10,10.0,44.0,Mann-Whitney U,0.6446800022169437,-0.12,median_a=2; median_b=2; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,mann_whitney_u,soybean_dominant_years,across_growers,Nebraska,Iowa,10,10.0,38.5,Mann-Whitney U,0.3622829682157199,-0.23,median_a=2; median_b=3; effect_size=Cliff's delta; exploratory small-n test
+cdl_cropland,spearman_correlation,area_acres_vs_mean_purity_pct,across_fields,all_growers,,30,,0.07630700778642936,Spearman rho,0.6885846533599633,,links equal-area field geometry to CDL crop-pattern metrics
+cdl_cropland,spearman_correlation,compactness_vs_mean_purity_pct,across_fields,all_growers,,30,,0.01668520578420467,Spearman rho,0.9302651097406683,,links equal-area field geometry to CDL crop-pattern metrics
+cdl_cropland,spearman_correlation,area_acres_vs_mean_shannon_diversity,across_fields,all_growers,,30,,-0.05494994438264739,Spearman rho,0.7730388113386171,,links equal-area field geometry to CDL crop-pattern metrics
+cdl_cropland,spearman_correlation,compactness_vs_mean_shannon_diversity,across_fields,all_growers,,30,,-0.04916573971078977,Spearman rho,0.7964029673512731,,links equal-area field geometry to CDL crop-pattern metrics

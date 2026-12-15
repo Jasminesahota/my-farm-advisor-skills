@@ -1,0 +1,14 @@
+category,analysis,metric,scope,group_a,group_b,n_a,n_b,value,statistic,p_value,effect_size,notes
+field_boundaries,grower_summary,area_acres,across_fields_within_grower,Illinois,,10,,199.2858067627284,median,,,mean=276.9; q1=131.7; q3=286; min=113.6; max=956.9
+field_boundaries,grower_summary,compactness,across_fields_within_grower,Illinois,,10,,0.37175249259339016,median,,,mean=0.3878; q1=0.3287; q3=0.4352; min=0.2112; max=0.7461
+field_boundaries,grower_summary,area_acres,across_fields_within_grower,Iowa,,10,,174.28078204656612,median,,,mean=251.8; q1=127.3; q3=233.6; min=108.6; max=873
+field_boundaries,grower_summary,compactness,across_fields_within_grower,Iowa,,10,,0.47344251805926374,median,,,mean=0.4347; q1=0.3371; q3=0.5152; min=0.1626; max=0.7131
+field_boundaries,grower_summary,area_acres,across_fields_within_grower,Nebraska,,10,,187.34909899496165,median,,,mean=256.1; q1=152.4; q3=309; min=123.4; max=548
+field_boundaries,grower_summary,compactness,across_fields_within_grower,Nebraska,,10,,0.5647148300263438,median,,,mean=0.5342; q1=0.4658; q3=0.637; min=0.2436; max=0.7434
+field_boundaries,kruskal_wallis,area_acres,across_growers,all_growers,,30,,0.37935483870967346,H,0.8272259379849096,,omnibus test across growers; small field counts
+field_boundaries,kruskal_wallis,compactness,across_growers,all_growers,,30,,4.8954838709677375,H,0.08648866314995679,,omnibus test across growers; small field counts
+field_boundaries,mann_whitney_u,area_acres,across_growers,Nebraska,Illinois,10,10.0,54.0,Mann-Whitney U,0.7913367801006604,0.08,median_a=187.3; median_b=199.3; effect_size=Cliff's delta; exploratory small-n test
+field_boundaries,mann_whitney_u,area_acres,across_growers,Nebraska,Iowa,10,10.0,57.0,Mann-Whitney U,0.6231762238821174,0.14,median_a=187.3; median_b=174.3; effect_size=Cliff's delta; exploratory small-n test
+field_boundaries,mann_whitney_u,compactness,across_growers,Nebraska,Illinois,10,10.0,76.0,Mann-Whitney U,0.053902557169387175,0.52,median_a=0.5647; median_b=0.3718; effect_size=Cliff's delta; exploratory small-n test
+field_boundaries,mann_whitney_u,compactness,across_growers,Nebraska,Iowa,10,10.0,71.0,Mann-Whitney U,0.12122450301291662,0.42,median_a=0.5647; median_b=0.4734; effect_size=Cliff's delta; exploratory small-n test
+field_boundaries,spearman_correlation,area_acres_vs_compactness,across_fields,all_growers,,30,,-0.4251390433815351,Spearman rho,0.0191814610770138,,across all fields; small n per grower
