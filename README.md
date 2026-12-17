@@ -247,6 +247,16 @@ flowchart TD
 | ![Admixture](my-farm-qtl-analysis/examples/admixture/output/admixture_plot.png) | ![Genomic prediction](my-farm-qtl-analysis/examples/genomic-prediction/output/genomic_prediction.png) |
 | PCA clusters, K=3 ancestry bars, sorted panel, variance explained | True vs predicted GEBV (r=0.56), distributions, top-rank selection — the breeding-value payoff |
 
+## Assignment 3 — field-season storyline
+
+- **Skill:** `field-season-storyline` at [`my-farm-advisor/eda/field-season-storyline/`](my-farm-advisor/eda/field-season-storyline/).
+- **Selected field:** `il-f2`, prototype year **2023**, CDL crop **Corn**. CDL crops 2021–2025: Corn, Soybeans, Corn, Soybeans, Corn.
+- **Inputs from `data-pipeline/`:** Sentinel NDVI scenes via `growers/illinois-grower/farms/illinois-farm/fields/il-f2/satellite/sentinel/manifest.json`; `growers/illinois-grower/farms/illinois-farm/fields/il-f2/weather/daily_weather.csv`; `growers/illinois-grower/farms/illinois-farm/derived/tables/illinois_cdl_2021_2025_full_composition.csv` (dominant crop per field-year; stale `ndvi_year_crop_join.csv` not used).
+- **Weather metrics:** daily precipitation (`PRECTOTCORR`, mm/day); daily mean/min/max temperature (`T2M`, `T2M_MIN`, `T2M_MAX`, °C); cumulative GDD in °C·day with `GDD_day = max(0, (min(T2M_MAX, 30) + max(T2M_MIN, 10)) / 2 - 10)` (base 10°C, cap 30°C).
+- **Dashboard images:** checked in at `my-farm-advisor/eda/field-season-storyline/examples/field-season-storyline/output/il-f2_<year>_storyline.png` for 2021–2025; runtime default relative to `data-pipeline/`: `eda/field-season-storyline/il-f2/il-f2_<year>_storyline.png`.
+- **Rerun:** single year `python my-farm-advisor/eda/field-season-storyline/run_field_season_storyline.py --data-root ~/my-farm-advisor-runtime --field il-f2 --year 2023 --out-dir <dir>`; all years: replace `--year 2023` with `--years 2021 2022 2023 2024 2025`.
+- **Known limitations:** sparse Sentinel NDVI with gaps up to 70 days; Sentinel scenes outside Apr 1–Oct 31 are excluded with warnings; NASA POWER weather is shared across nearby fields on the same grid, so field weather series are not independent.
+
 ## Global data coverage — the best available data for your location
 
 "Global" here does not mean one flattened global layer everywhere. It means a
