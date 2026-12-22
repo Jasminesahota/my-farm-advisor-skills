@@ -31,6 +31,7 @@ from lib.satellite_imagery import (  # noqa: E402
     SatelliteSearchError,
     search_features,
     sentinel_asset_keys,
+    sentinel_processing_baseline,
     sign_planetary_computer_href,
 )
 from reporting_bootstrap import ensure_skill_path  # noqa: E402
@@ -226,11 +227,19 @@ def _download_sentinel_scene(
         field_geom,
         paths["scl"],
     )
-    ndvi_path = compute_sentinel_ndvi(red_path, nir_path, scl_path, paths["ndvi"])
+    processing_baseline = sentinel_processing_baseline(feature)
+    ndvi_path = compute_sentinel_ndvi(
+        red_path,
+        nir_path,
+        scl_path,
+        paths["ndvi"],
+        processing_baseline=processing_baseline,
+    )
     return {
         "scene_id": feature["id"],
         "scene_date": scene_date.date().isoformat(),
         "cloud_cover": round(feature_cloud_cover(feature), 3),
+        "processing_baseline": processing_baseline,
         "status": "complete",
         "raw_tiffs": {
             "red": _relative_to_repo(red_path),

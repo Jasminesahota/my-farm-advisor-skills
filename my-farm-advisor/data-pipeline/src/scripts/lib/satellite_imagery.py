@@ -17,6 +17,8 @@ PLANETARY_COMPUTER_TOKEN_URL = "https://planetarycomputer.microsoft.com/api/sas/
 SENTINEL_COLLECTION = "sentinel-2-l2a"
 LANDSAT_COLLECTION = "landsat-c2-l2"
 SENTINEL_CLOUD_CLASSES = {3, 8, 9, 10, 11}
+SENTINEL_BOA_OFFSET_BASELINE = 4.0
+SENTINEL_BOA_ADD_OFFSET = 1000.0
 LANDSAT_QA_MASK_BITS = (1, 2, 3, 4, 5)
 TRANSIENT_SEARCH_STATUS_CODES = {429, 500, 502, 503, 504}
 _TOKEN_CACHE: dict[str, tuple[str, float]] = {}
@@ -235,6 +237,16 @@ def sentinel_asset_keys(feature: dict[str, Any]) -> dict[str, str]:
     }
 
 
+def sentinel_processing_baseline(feature: dict[str, Any]) -> float | None:
+    raw = feature.get("properties", {}).get("s2:processing_baseline")
+    if raw is None:
+        return None
+    try:
+        return float(str(raw))
+    except (TypeError, ValueError):
+        return None
+
+
 def landsat_asset_keys(feature: dict[str, Any]) -> dict[str, str]:
     return {
         "red": "red",
@@ -298,6 +310,8 @@ def compute_sentinel_ndvi(
     nir_path: Path,
     scl_path: Path | None,
     output_path: Path,
+    *,
+    processing_baseline: float | None = None,
 ) -> Path:
     with rasterio.open(red_path) as red_src:
         red = red_src.read(1).astype("float32")
@@ -309,8 +323,17 @@ def compute_sentinel_ndvi(
         scl = _read_resampled_like(scl_path, red_path, resampling=Resampling.nearest)
         cloud_mask = np.isin(scl, list(SENTINEL_CLOUD_CLASSES))
 
+    # Sentinel-2 L2A baseline >= 04.00 applies BOA_ADD_OFFSET = -1000, i.e. DN
+    # are shifted +1000; subtract it from red/NIR and clip negatives to 0 before
+    # NDVI. Baseline 03.00 (2021 scenes) has no offset and stays unchanged.
+    valid_data = np.isfinite(red) & np.isfinite(nir)
+    if processing_baseline is not None and processing_baseline >= SENTINEL_BOA_OFFSET_BASELINE:
+        valid_data &= (red > 0) & (nir > 0)
+        red = np.clip(red - SENTINEL_BOA_ADD_OFFSET, 0.0, None)
+        nir = np.clip(nir - SENTINEL_BOA_ADD_OFFSET, 0.0, None)
+
     denominator = nir + red
-    valid = np.isfinite(red) & np.isfinite(nir) & (denominator != 0) & ~cloud_mask
+    valid = valid_data & (denominator != 0) & ~cloud_mask
     ndvi = np.full(red.shape, np.nan, dtype="float32")
     ndvi[valid] = (nir[valid] - red[valid]) / denominator[valid]
     ndvi = np.clip(ndvi, -1.0, 1.0)
