@@ -552,6 +552,27 @@ geneticist — gets both without us choosing their agent harness for them.
 
 **Custom EDA subskill:** Field-Level EDA lives at [`my-farm-advisor/eda/field-level-eda/`](my-farm-advisor/eda/field-level-eda/). It generates static PNG figures, one map, and CSV comparison tables for field boundaries, CDL, and weather. Runtime outputs are saved under `${DATA_PIPELINE_DATA_ROOT}/data-pipeline/eda/field-level-eda/2021_2025/`, and the HTML report is saved at [`reports/assignment-2-field-level-eda-dashboard.html`](reports/assignment-2-field-level-eda-dashboard.html).
 
+**Grower Dashboard subskill:** The reusable Streamlit + Plotly dashboard lives at [`my-farm-advisor/eda/grower-dashboard/`](my-farm-advisor/eda/grower-dashboard/) ([guide](my-farm-advisor/eda/grower-dashboard/GUIDE.md), [DASHBOARD_INFO.md](my-farm-advisor/eda/grower-dashboard/DASHBOARD_INFO.md)). It works for any grower slug. Prepare runtime tables from pipeline files:
+
+```bash
+DATA_PIPELINE_DATA_ROOT=~/my-farm-advisor-runtime \
+~/my-farm-advisor-runtime/data-pipeline/.venv/bin/python \
+  my-farm-advisor/eda/grower-dashboard/run_grower_dashboard.py prepare \
+  --grower illinois-grower
+```
+
+Launch the dashboard:
+
+```bash
+DATA_PIPELINE_DATA_ROOT=~/my-farm-advisor-runtime \
+~/my-farm-advisor-runtime/data-pipeline/.venv/bin/streamlit run \
+  my-farm-advisor/eda/grower-dashboard/src/dashboard.py \
+  --server.headless true --server.port 8501 \
+  -- --grower illinois-grower
+```
+
+Open `http://localhost:8501`. Prepared tables, GeoJSON, and manifest are saved under `${DATA_PIPELINE_DATA_ROOT}/data-pipeline/dashboard/<grower>/` (runtime only, never committed). Required dependencies: `streamlit` and `plotly` plus pandas, numpy, geopandas, shapely, rasterio, and scipy in the Python environment.
+
 ### 🌱 My Farm Breeding Trial Management
 
 | Area | Examples of work |
